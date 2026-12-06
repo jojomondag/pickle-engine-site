@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PickleEngine: Qwen4-35B-A3B inference on one RTX 5090</title>
-<meta name="description" content="PickleEngine is an open-source C++20/CUDA inference engine for Qwen4-35B-A3B (NVFP4) on a single RTX 5090. Measured on a clean lab machine: 852.1 tok/s real decode, 26035 tok/s prefill, 256K context in 32 GB.">
+<meta name="description" content="PickleEngine is a C++20/CUDA inference engine for Qwen4-35B-A3B (NVFP4) on a single RTX 5090, a research fork of qwengine. Measured on a clean lab machine: 852.1 tok/s real decode, 26035 tok/s prefill. Donations rent the GPU hours it is tested on.">
 <meta name="theme-color" content="#0b0d0a" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f6ef" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://pickleengine.littlehelpers.se/">
@@ -14,7 +14,13 @@
 <meta property="og:title" content="PickleEngine: Qwen4-35B-A3B inference on one RTX 5090">
 <meta property="og:description" content="A C++20/CUDA inference engine for one model on one GPU, improved by a benchmark loop that only keeps measured wins. 852.1 tok/s real decode, 26035 tok/s prefill on a clean lab machine.">
 <meta property="og:url" content="https://pickleengine.littlehelpers.se/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://pickleengine.littlehelpers.se/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PickleEngine: 852.1 tok/s real decode and 26035 tok/s prefill for Qwen4-35B-A3B on one RTX 5090.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -29,7 +35,7 @@
     <nav aria-label="Sections">
       <a class="opt" href="#different">Design</a>
       <a href="#benchmarks">Benchmarks</a>
-      <a href="#fund">Fund</a>
+      <a class="nav-fund" href="#fund">Fund</a>
       <a class="opt" href="#loop">Loop</a>
       <a class="opt" href="#credits">Credits</a>
     </nav>
@@ -40,22 +46,22 @@
 
 <div class="hero" id="top">
   <div class="wrap">
-    <p class="eyebrow">Open source · Apache-2.0 · C++20 / CUDA</p>
+    <p class="eyebrow">Research fork of qwengine · Apache-2.0 · C++20 / CUDA</p>
     <h1>Pickle<span>Engine</span></h1>
-    <p class="lede">An inference engine for one model on one GPU: Qwen4-35B-A3B in NVFP4 quantisation on a single RTX&nbsp;5090, served over an OpenAI-compatible HTTP API and improved by a benchmark loop that only keeps measured wins.</p>
+    <p class="lede">An inference engine for one model on one GPU: Qwen4-35B-A3B in NVFP4 quantisation on a single RTX&nbsp;5090, served over an OpenAI-compatible HTTP API. A benchmark loop keeps a change only when it measures faster, and every measurement needs GPU hours. That is what donations pay for.</p>
 
     <div class="cta-row">
       <a class="btn" href="https://ko-fi.com/pickleengine" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
         Fund GPU hours on Ko-fi
       </a>
-      <p class="cta-note">$5 is about 6.7 hours of rented RTX&nbsp;5090 time at today's median price. <a href="#fund">See the maths.</a></p>
+      <p class="cta-note">$5 is about 6.7 hours of rented RTX&nbsp;5090 time at the median price on 2026-12-06. <a href="#fund">See the maths.</a></p>
     </div>
 
     <ul class="stats" aria-label="Headline numbers">
       <li>
         <span class="num">852.1<span class="unit">tok/s</span></span>
-        <span class="label">Real decode, with sampling and thinking on <span class="delta">+3.3&nbsp;%</span></span>
+        <span class="label">Real decode, with sampling and thinking on <span class="delta">+3.2&nbsp;%</span></span>
       </li>
       <li>
         <span class="num">26035<span class="unit">tok/s</span></span>
@@ -66,11 +72,11 @@
         <span class="label">Context window on a 32&nbsp;GB card, using 23.85&nbsp;GiB VRAM</span>
       </li>
       <li>
-        <span class="num">~4.0<span class="unit">s</span></span>
-        <span class="label">Cold load, straight from Hugging Face safetensors</span>
+        <span class="num">~4<span class="unit">s</span></span>
+        <span class="label">Cold load (4.0 to 4.3&nbsp;s), straight from Hugging Face safetensors</span>
       </li>
     </ul>
-    <p class="stats-note">Speeds measured on a clean lab RTX&nbsp;5090. Percentages are against the previous best result on that same machine. <a href="#benchmarks">Full table and method.</a></p>
+    <p class="stats-note">Speeds measured on a clean lab RTX&nbsp;5090. Percentages are against the best results previously recorded on that same machine. <a href="#benchmarks">Full table and method.</a></p>
   </div>
 </div>
 
@@ -85,7 +91,7 @@
       <ul class="diff">
         <li>
           <h3>No offline repack</h3>
-          <p>It loads Hugging Face safetensors directly, with a cold load of about <strong>4.0&nbsp;s</strong>. The per-layer embedding (PLE) table is memory-mapped from host RAM instead of being converted first.</p>
+          <p>It loads Hugging Face safetensors directly, with a cold load of about <strong>4&nbsp;s</strong>. The per-layer n-gram embedding (PLE) table is memory-mapped from host RAM instead of being converted first.</p>
         </li>
         <li>
           <h3>Three ways to guess ahead, one policy</h3>
@@ -97,11 +103,11 @@
         </li>
         <li>
           <h3>Gains that are measured</h3>
-          <p>On the clean lab machine, real decode is up <strong>3.3&nbsp;%</strong> and prefill up <strong>30.3&nbsp;%</strong> against the previous best, and no metric in the table loses.</p>
+          <p>On the clean lab machine, real decode is up <strong>3.2&nbsp;%</strong> and prefill up <strong>30.3&nbsp;%</strong> against the previous best, and no metric in the table loses. Some barely move, and the table shows those too.</p>
         </li>
         <li>
-          <h3>A loop with gates</h3>
-          <p>Every change has to pass frozen-reference KL, argmax and perplexity gates, an end-of-sequence termination probe, and a downstream check of <strong>QA 20/20 and code 5/5</strong>. Each result carries a state hash, so a revert restores a known identity.</p>
+          <h3>A loop with a keep rule</h3>
+          <p>A change is merged only if quality holds, the target metric improves and no other metric gets more than <strong>3&nbsp;% worse</strong>. Quality currently stands at <strong>QA 20/20 and code 5/5</strong>. New benchmark results record a state hash of source, config, weights and hardware.</p>
         </li>
         <li>
           <h3>Two machines, two jobs</h3>
@@ -117,33 +123,33 @@
     <div class="sec-head">
       <span class="sec-num" aria-hidden="true">02</span>
       <h2 id="h-benchmarks">Benchmarks</h2>
-      <p>Lab machine, clean GPU. These are the numbers we trust. Results matrix dated 2026-12-06.</p>
+      <p>Lab machine, clean GPU. These are the numbers we trust. Results recorded on 2026-12-06.</p>
     </div>
     <div class="body">
       <div class="table-scroll" role="region" aria-labelledby="bench-cap" tabindex="0">
         <table>
-          <caption id="bench-cap">PickleEngine against the previous best result on the same lab RTX&nbsp;5090. Speeds in tokens per second, higher is better.</caption>
+          <caption id="bench-cap">The current PickleEngine build against the best results previously recorded on the same lab RTX&nbsp;5090. Speeds in tokens per second, higher is better.</caption>
           <thead>
             <tr>
               <th scope="col">Metric</th>
               <th scope="col">Previous best</th>
-              <th scope="col">PickleEngine</th>
+              <th scope="col">Current build</th>
               <th scope="col">Δ</th>
             </tr>
           </thead>
           <tbody>
             <tr><th scope="row">QA</th><td class="old">20/20</td><td class="new">20/20</td><td>=</td></tr>
             <tr><th scope="row">Code</th><td class="old">5/5</td><td class="new">5/5</td><td>=</td></tr>
-            <tr><th scope="row">SVG</th><td class="old">1225</td><td class="new">1269</td><td class="up">+3.6&nbsp;%</td></tr>
-            <tr><th scope="row">CodeGen</th><td class="old">1034</td><td class="new">1081</td><td class="up">+4.5&nbsp;%</td></tr>
+            <tr><th scope="row">SVG</th><td class="old">1268</td><td class="new">1269</td><td class="up">+0.1&nbsp;%</td></tr>
+            <tr><th scope="row">CodeGen</th><td class="old">1036</td><td class="new">1081</td><td class="up">+4.3&nbsp;%</td></tr>
             <tr><th scope="row">LongCode</th><td class="old">1084</td><td class="new">1150</td><td class="up">+6.1&nbsp;%</td></tr>
             <tr><th scope="row">Chat</th><td class="old">658</td><td class="new">687</td><td class="up">+4.4&nbsp;%</td></tr>
-            <tr><th scope="row">Prose</th><td class="old">586</td><td class="new">607</td><td class="up">+3.6&nbsp;%</td></tr>
-            <tr><th scope="row">Prefill</th><td class="old">19985</td><td class="new">26035</td><td class="up">+30.3&nbsp;%</td></tr>
-            <tr class="key"><th scope="row">Real decode</th><td class="old">824.6</td><td class="new">852.1</td><td class="up">+3.3&nbsp;%</td></tr>
-            <tr><th scope="row">Real chat</th><td class="old">696.2</td><td class="new">717.4</td><td class="up">+3.0&nbsp;%</td></tr>
-            <tr><th scope="row">Real code</th><td class="old">846.2</td><td class="new">874.4</td><td class="up">+3.3&nbsp;%</td></tr>
-            <tr><th scope="row">Real mixed</th><td class="old">956.9</td><td class="new">986.2</td><td class="up">+3.1&nbsp;%</td></tr>
+            <tr><th scope="row">Prose</th><td class="old">602</td><td class="new">607</td><td class="up">+0.8&nbsp;%</td></tr>
+            <tr><th scope="row">Prefill</th><td class="old">19981</td><td class="new">26035</td><td class="up">+30.3&nbsp;%</td></tr>
+            <tr class="key"><th scope="row">Real decode</th><td class="old">825.3</td><td class="new">852.1</td><td class="up">+3.2&nbsp;%</td></tr>
+            <tr><th scope="row">Real chat</th><td class="old">706.6</td><td class="new">717.4</td><td class="up">+1.5&nbsp;%</td></tr>
+            <tr><th scope="row">Real code</th><td class="old">836.0</td><td class="new">874.4</td><td class="up">+4.6&nbsp;%</td></tr>
+            <tr><th scope="row">Real mixed</th><td class="old">982.9</td><td class="new">986.2</td><td class="up">+0.3&nbsp;%</td></tr>
           </tbody>
         </table>
       </div>
@@ -152,8 +158,8 @@
         <li><strong>QA and Code</strong> are quality checks, not speeds: correct answers out of 20 and coding tasks passed out of 5.</li>
         <li><strong>SVG, CodeGen, LongCode, Chat and Prose</strong> are decode throughput in tok/s on fixed prompts; the benchmark reports the median decode rate. <strong>Prefill</strong> is prompt-processing speed in tok/s.</li>
         <li><strong>The “Real” rows</strong> are tok/s under real settings, with sampling and thinking enabled: 4 seeds, median per workload. “Real decode” is the geometric mean of the workloads.</li>
-        <li><strong>Previous best</strong> is the best result previously recorded on that same machine. Numbers from different machines are never compared with each other.</li>
-        <li><strong>The desktop machine is noisier.</strong> Its GPU is shared with the desktop shell and other GPU work, which can take up to 15&nbsp;%. There, real decode went from about 540–585 to about 700 tok/s and prefill from 13132 to 23132 tok/s, while SVG (1275 → 1093) and CodeGen (1047 → 954) came out lower. The results file marks those two as noise, because the lab machine measured the same changes as gains.</li>
+        <li><strong>Previous best</strong> is the lab machine's record before this build: the best value recorded for each metric across earlier PickleEngine builds, not a single run. It is not a comparison with another engine. Numbers from different machines are never compared with each other.</li>
+        <li><strong>The desktop machine is noisier.</strong> Its GPU is shared with the desktop shell and other GPU work, which can take up to 15&nbsp;%. There, a same-day A/B measured real decode at 623.0 tok/s before and 684.8 after; the latest run recorded 695.6. Prefill went from 13132 to 23132 tok/s, Chat from 478 to 612 and Prose from 371 to 540, while SVG (1275 → 1093) and CodeGen (1047 → 954) came out lower. The project's notes put those two down to noise, because the lab machine did not see them drop.</li>
       </ul>
     </div>
   </div>
@@ -164,7 +170,7 @@
     <div class="sec-head">
       <span class="sec-num" aria-hidden="true">03</span>
       <h2 id="h-fund">What your money buys</h2>
-      <p>GPU time. Donations go to the maintainer's Vast.ai credit and are spent only on GPU rental for this engine.</p>
+      <p>GPU time. Donations go to the maintainer's Vast.ai credit and are spent only on GPU rental for this engine, so the loop can benchmark more candidate changes.</p>
     </div>
     <div class="body">
       <div class="table-scroll" role="region" aria-labelledby="fund-cap" tabindex="0">
@@ -188,13 +194,13 @@
         </table>
       </div>
 
-      <pre class="formula" aria-label="Formula"><code style="background:none;padding:0">gpu_hours      = (amount * 0.97 - 0.30) / price_per_hour
-price_per_hour = 0.67</code></pre>
+      <p class="formula"><span class="formula-label">Formula</span> <code>GPU-hours = (donation × 0.97 − $0.30) ÷ $0.67</code></p>
 
       <ul class="notes">
         <li><strong>The price is a marketplace median, not a receipt.</strong> $0.67/h was the median on-demand RTX&nbsp;5090 price on Vast.ai on 2026-12-06, with offers starting at $0.39/h. The project has not rented there yet.</li>
         <li><strong>Prices move.</strong> The same donation buys more or fewer hours tomorrow. Storage and bandwidth cost a little extra on top of the hourly rate.</li>
         <li><strong>The fee is an assumption.</strong> Ko-fi takes 0&nbsp;% on one-off donations. The payment processor takes roughly 3&nbsp;% + $0.30 per payment; that figure is our estimate, not a quoted Ko-fi fee.</li>
+        <li><strong>It is a gift to an independent project.</strong> PickleEngine is not a company or a charity. You get nothing in return, donations are not tax-deductible, and the source repository is not public yet.</li>
         <li><strong>No “iterations per dollar” claim.</strong> We have not measured how many GPU-hours one loop iteration or one night run costs, so we do not convert hours into iterations.</li>
       </ul>
 
@@ -215,14 +221,14 @@ price_per_hour = 0.67</code></pre>
       <h2 id="h-loop">How it improves itself</h2>
     </div>
     <div class="body">
-      <p>PickleEngine is developed by an autonomous benchmark loop. In each iteration an agent picks one lever, implements it on a branch and benchmarks it on the clean lab machine. The change is kept only if quality holds and no greedy metric drops by more than 3&nbsp;%; otherwise the branch is dropped.</p>
-      <p>To count as holding quality, a candidate must clear frozen-reference gates (perplexity ≤&nbsp;1.05, mean KL ≤&nbsp;0.05, argmax agreement ≥&nbsp;0.88/0.90), terminate before the token cap, and still score QA 20/20 and code 5/5. A second, fast loop runs inside the live server, where the DFlash2 confidence controller picks the verification width for each round from measured cost.</p>
+      <p>PickleEngine is developed by an autonomous benchmark loop. In each iteration an agent picks one lever, implements it on a branch and benchmarks it on the clean lab machine. The change is kept only if quality holds, the target metric improves and no other metric gets more than 3&nbsp;% worse; otherwise the branch is dropped. The main target is decode speed under real settings, with sampling and thinking on.</p>
+      <p>Quality means the QA and coding checks (at least 19/20 and 4/5; currently 20/20 and 5/5) and correct greedy output. Stricter gates against a frozen reference (perplexity, KL divergence, argmax agreement and an end-of-sequence probe) are designed but not built yet. A second, faster loop runs inside the server itself: for each round of speculative decoding it picks how many drafted tokens to verify from the drafter's confidence.</p>
 
       <ol class="loop">
         <li><strong>Pick one lever</strong>One change per iteration.</li>
         <li><strong>Build it on a branch</strong>A branch that fails is dropped.</li>
         <li><strong>Benchmark on the lab machine</strong>Same machine, same prompts, clean GPU.</li>
-        <li><strong>Keep it or drop it</strong>Gates decide. Every result carries a state hash, so undoing is a restore.</li>
+        <li><strong>Keep it or drop it</strong>The keep rule decides. A kept change is merged; anything else is discarded.</li>
       </ol>
     </div>
   </div>
@@ -236,8 +242,8 @@ price_per_hour = 0.67</code></pre>
     </div>
     <div class="body">
       <p>PickleEngine is a research fork of <a href="https://github.com/satellitedown/qwengine">qwengine</a> by satellitedown, which is licensed under Apache-2.0.</p>
-      <p>PickleEngine is licensed under the Apache License 2.0, with the license text unchanged. Its NOTICE file keeps the upstream qwengine notice and the chain qwengine derives from (fngine, ingine, Cinference and NInfer, each Apache-2.0), together with the notices of the vendored dependencies, and states the modifications made in the fork.</p>
-      <p class="small">Source status: the PickleEngine repository is not public yet. It runs on Linux x86_64 with an NVIDIA Blackwell GPU such as the RTX&nbsp;5090 (32&nbsp;GB VRAM or more, driver 580 or newer) and at least 32&nbsp;GB of system RAM, 64&nbsp;GB recommended.</p>
+      <p>PickleEngine is licensed under the Apache License 2.0, with the license text unchanged. Its NOTICE file keeps the upstream qwengine notice and the chain qwengine derives from (fngine, ingine, Cinference and NInfer, each Apache-2.0), together with the notices of the vendored dependencies. That NOTICE file still carries the qwengine name and describes qwengine's own modifications; the fork's changes are not listed there yet.</p>
+      <p class="small">Source status: the PickleEngine repository is not public yet, so the numbers on this page cannot be reproduced by readers today. The engine runs on Linux x86_64 with an NVIDIA Blackwell GPU such as the RTX&nbsp;5090 (32&nbsp;GB VRAM or more, driver 580 or newer) and at least 32&nbsp;GB of system RAM, 64&nbsp;GB recommended.</p>
     </div>
   </div>
 </section>
@@ -247,7 +253,7 @@ price_per_hour = 0.67</code></pre>
 <footer>
   <div class="wrap">
     <p>PickleEngine · Apache-2.0 · built on <a href="https://github.com/satellitedown/qwengine">qwengine</a> by satellitedown</p>
-    <p>No trackers, no cookies, no external requests. <a href="https://ko-fi.com/pickleengine" target="_blank" rel="noopener">Ko-fi</a></p>
+    <p>No trackers, no cookies, no external requests. <a href="https://github.com/jojomondag/pickle-engine-site">Site source</a> · <a href="https://ko-fi.com/pickleengine" target="_blank" rel="noopener">Ko-fi</a></p>
   </div>
 </footer>
 </body>

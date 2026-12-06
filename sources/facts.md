@@ -8,6 +8,29 @@ is marked NOT FOUND.
 
 ---
 
+## Corrections after review (2026-12-06)
+
+These notes are kept as the page's original input. A review against the engine's
+result files found three places where they were wrong, and the page was corrected:
+
+- **"Previous best" column (section 3).** The values copied from the results matrix
+  (SVG 1225, CodeGen 1034, Prose 586, Prefill 19985, Real decode 824.6, Real chat 696.2,
+  Real code 846.2, Real mixed 956.9) are not found in any recorded result file. The lab
+  machine's best-results file as it stood before the current build records SVG 1268,
+  CodeGen 1036, LongCode 1084, Chat 658, Prose 602, Prefill 19981, Real decode 825.3,
+  Real chat 706.6, Real code 836.0, Real mixed 982.9. The page uses these, which gives
+  real decode +3.2 % (not +3.3 %) and smaller gains for SVG, Prose, Real chat and Real
+  mixed. The current-build column was correct.
+- **Gates (sections 2 and 8).** The frozen-reference KL / argmax / perplexity gates and
+  the end-of-sequence probe are a design that is not implemented yet. The rule the loop
+  applies today: quality holds (QA at least 19/20, code at least 4/5, correct greedy
+  output), the target metric improves, and no other metric gets more than 3 % worse.
+  The state hash is implemented and recorded with new benchmark results.
+- **NOTICE (section 6).** The modifications that NOTICE states are qwengine's changes to
+  the projects it derives from, not the fork's changes.
+
+---
+
 ## 1. What it is
 
 PickleEngine is a C++20 / CUDA inference engine that runs one open model,
