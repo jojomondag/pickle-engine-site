@@ -37,6 +37,7 @@
       <a href="#benchmarks">Benchmarks</a>
       <a class="nav-fund" href="#fund">Fund</a>
       <a class="opt" href="#loop">Loop</a>
+      <a class="opt" href="#demo">Demo</a>
       <a class="opt" href="#credits">Credits</a>
     </nav>
   </div>
@@ -234,10 +235,49 @@
   </div>
 </section>
 
-<section id="credits" aria-labelledby="h-credits">
+<section id="demo" aria-labelledby="h-demo">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-num" aria-hidden="true">05</span>
+      <h2 id="h-demo">A demo: Olle &amp; Ålken</h2>
+      <p>The story below and the little game under it were written by a local agent, Qwen4-35B-A3B running through PickleEngine on the same RTX&nbsp;5090 this engine serves. No cloud, no API bill. That is the demo.</p>
+    </div>
+    <div class="body">
+      <article class="story">
+        <h3>Olle som bodde i fågelholken och drack öl</h3>
+        <p>Ute på ett fält, vid kanten av en gammal äng, stod ett trädhål med svart målad kant. Det var inte vilket träd som helst: det var <strong>Olles</strong> träd, och i hålet bodde Olle, en stare som en dag — på sätt och vis — blivit till fågel av misstag.</p>
+        <p>Olle hade nämligen bott i en fågelholk sedan han var unge. Holken hängde i ekens håla, skyddad av ett taksikte av torkat gräs, och därinne fanns allt en fågel behöver: mossa, fjädrar och — det viktigaste — en glasskärvna som Olle använde som fat. Ingen visste exakt var fatet kom ifrån, men varje kväll när solen gick ned fyllde Olle det med det som bäst matchade ängens doft: gyllene, skimrande, starkt doftande öl. Utskottet från batchaden som låg nere vid bäcken, precis där vattnet gjorde sig till myr.</p>
+        <p>De andra fåglarna tyckte att Olle var konstig. Kräkorna skrek åt honom från häcken. Bläsnäbbarne flög förbi med sina torra frön och sa att öl var för gamla. Men Olle brydde sig inte. Han visste något som de inte visste: att öl inte gjorde en fågel full. Det gjorde den <em>bekväm</em>.</p>
+        <p>En sommarkväll, när hetan låg tungt över fältet och myggen var som starkast, kom en gammal räv gående. Räven var törstig — mer törstig än vanligt, för han hade snott sig en hel skvätt öl av en bondpojke tidigare om dagen — och när han såg Olles skimrande fat i fågelhålen stannade han.</p>
+        <p>”Liten fågel,” sade räven. ”Det där luktar som sommar och myggor på en och samma gång. Får jag en tår?”</p>
+        <p>Olle tittade på räven. Räven var stor, men ögonen var trötta och näsan snuvig. Olle sträckte på sig, lyfte glasskärvnan med näbben och luftade den så att ett gyllene dropp föll räven rakt i gapet.</p>
+        <p>Räven stannade stilla. Sedan sade han: ”Detta är bästa saken jag smakat sedan jag var rävkalle.” Och från den natten, tills dess att Olle dog — gott och väl, i sin holk, med en full ölskiva i näbben — hade fågeln en gästdel ängsnära. Kräkorna slutade skälla. Bläsnäbbarne kom för att se. Och ängens batchad luktade alltid av sommar, myror och något gott.</p>
+        <p class="story-end">Så är historien. Nu får du själv testa att fånga ålkar.<br><span class="small">Scoreen sparas i din webbläsare.</span></p>
+      </article>
+
+      <div class="game">
+        <div class="game-hud">
+          <span>Skral: <strong id="olle-score">0</strong></span>
+          <span>Bästa: <strong id="olle-best">0</strong></span>
+        </div>
+        <div class="game-stage">
+          <canvas id="olle" width="480" height="620" aria-label="Olle & Ålken: catch falling bottle caps"></canvas>
+          <div class="game-overlay" id="olle-overlay">
+            <strong id="olle-ov-title">OLLE &amp; ÅLKEN</strong>
+            <span id="olle-ov-text">Hjälp Olle fånga ålkar från brygdetarna. Undvik getingarna. Pilar, A/D eller dra.</span>
+            <button type="button" id="olle-ov-btn">Börja fikka</button>
+          </div>
+        </div>
+        <p class="game-note"><span class="small">Piltangenter, A/D eller mus/finger. Gyllene lappar ger 5&nbsp;p. Tre getingar och är det slut.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credits" aria-labelledby="h-credits">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num" aria-hidden="true">06</span>
       <h2 id="h-credits">Credits and license</h2>
     </div>
     <div class="body">
@@ -256,5 +296,6 @@
     <p>No trackers, no cookies, no external requests. <a href="https://github.com/jojomondag/pickle-engine-site">Site source</a> · <a href="https://ko-fi.com/pickleengine" target="_blank" rel="noopener">Ko-fi</a></p>
   </div>
 </footer>
+<script src="assets/olle.js"></script>
 </body>
 </html>
